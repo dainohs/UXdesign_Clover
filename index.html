@@ -1026,6 +1026,17 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
 .s-sx .dots i{display:block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
 .s-sx .dots i.on{background:#FC0493}
 </style>
+<meta name="clover-build" content="20261215152504">
+<script>
+/* GitHub Pages keeps a copy for 10 min: on load, ask the server for the newest page and reload once if this one is older */
+(function(){if(!/github\.io$/.test(location.hostname)||!window.fetch) return;
+  var me=(document.querySelector('meta[name=clover-build]')||{}).content; if(!me) return;
+  try{if(sessionStorage.getItem('clover-reloaded')===me) return;}catch(_){}
+  fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/name="clover-build" content="(\d+)"/); if(m&&m[1]>me){try{sessionStorage.setItem('clover-reloaded',me);}catch(_){} location.reload();}
+  }).catch(function(){});
+})();
+</script>
 <script>
 /* every reload (Ctrl+R / F5) starts from the top with the opening, not from where the page was left */
 (function(){try{history.scrollRestoration='manual';}catch(_){}
