@@ -1026,7 +1026,7 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
 .s-sx .dots i{display:block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
 .s-sx .dots i.on{background:#FC0493}
 </style>
-<meta name="clover-build" content="20261215152504">
+<meta name="clover-build" content="20261215153148">
 <script>
 /* GitHub Pages keeps a copy for 10 min: on load, ask the server for the newest page and reload once if this one is older */
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch) return;
@@ -2467,8 +2467,7 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
       vfill.style.width=(f*100)+'%'; vknob.style.left=(f*100)+'%'; vcur.textContent=fmt(t); vbar.setAttribute('aria-valuenow',Math.round(f*100));}
     function syncPP(){var p=clip.paused; sec.classList.toggle('vpaused',p); vpp.setAttribute('aria-label',p?'Play':'Pause');}
     function togglePlay(){if(skipToggle){skipToggle=false;return;} if(clip.paused) clip.play().catch(function(){}); else clip.pause();}   /* the click that turned the sound on does not also pause */
-    vpp.addEventListener('click',togglePlay);
-    clip.addEventListener('click',togglePlay);
+    vpp.addEventListener('click',togglePlay);   /* the video itself no longer pauses on click: a click there moves to the next screen like everywhere else */
     ['play','pause','playing'].forEach(function(ev){clip.addEventListener(ev,syncPP)});
     clip.addEventListener('playing',function(){sec.classList.add('vstarted')});
     clip.addEventListener('loadedmetadata',function(){vdur.textContent=fmt(clip.duration);paint(clip.currentTime)});
@@ -2775,6 +2774,15 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
     addEventListener('touchmove',function(e){if(ty!==null&&!e.target.closest('.s-connect')&&!inFree(ty-e.touches[0].clientY)) e.preventDefault();},{passive:false});
     addEventListener('touchend',function(e){if(ty===null)return;var dy=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(dy)>40&&!anim&&!inFree(dy)) step(dy>0?1:-1);},{passive:true});
     addEventListener('resize',function(){stops=[];});
+    /* click on an empty part of the page = next screen (buttons, links, video, cards and other controls keep their own click) */
+    var NOCLICK='a,button,input,select,textarea,label,summary,[role=button],[tabindex],.opt,.dial,.vctl,.snav,.hdr,.apx-btn,.full-btn,.apx-close,.ic,.fullap';
+    addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+      var tg=e.target; if(!tg||!tg.closest||tg.closest(NOCLICK)) return;
+      try{var sel=getSelection(); if(sel&&String(sel).length) return;}catch(_){}
+      if(inFree(1)||anim) return;
+      step(1);
+    });
   })();
 
   /* header CLOVER logo → back to the very top and replay the opening motion (a fresh load) */
