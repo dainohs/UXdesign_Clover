@@ -469,6 +469,9 @@ img{display:block;max-width:100%}
 html{scroll-behavior:smooth;scroll-padding-top:58px}
 body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:var(--kr);font-size:16px;line-height:1.2;word-break:keep-all}
 .wrap{padding:0 20px}
+/* no browser scrollbar (it showed as a white strip at the right edge); paging is by wheel / keys / click and the pink bar at the top shows progress */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .frames{display:grid;padding-top:58px;margin:0 -20px}   /* pages run to the very edges of the window (no white side gutters) */
 .tile{container-type:inline-size;position:relative;overflow:clip;background:#fff}
 .tile *{--u:calc(100cqw / 1920)}
@@ -1034,7 +1037,7 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
 .s-sx .dots i{display:block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
 .s-sx .dots i.on{background:#FC0493}
 </style>
-<meta name="clover-build" content="20261215160544">
+<meta name="clover-build" content="20261215161010">
 <script>
 /* GitHub Pages keeps a copy for 10 min: on load, ask the server for the newest page and reload once if this one is older */
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch) return;
