@@ -1026,6 +1026,16 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
 .s-sx .dots i{display:block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
 .s-sx .dots i.on{background:#FC0493}
 </style>
+<script>
+/* every reload (Ctrl+R / F5) starts from the top with the opening, not from where the page was left */
+(function(){try{history.scrollRestoration='manual';}catch(_){}
+  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}}
+  window.scrollTo(0,0);
+  addEventListener('DOMContentLoaded',function(){window.scrollTo(0,0);});
+  addEventListener('load',function(){window.scrollTo(0,0);});
+  addEventListener('pageshow',function(e){if(e.persisted) location.reload();});
+})();
+</script>
 </head>
 <body class="opening op-hold op-wait">
 <div class="op-back" id="opBack" aria-hidden="true">
@@ -1999,6 +2009,8 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
     if(e.key==='ArrowRight'){step(1);e.preventDefault()} else if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}
   });
   addEventListener('resize',function(){draw(0)});
+  /* the frame can be narrowed after load (screen height, fitAll) without a window resize: re-place the cards whenever the panel's size changes */
+  if('ResizeObserver' in window) new ResizeObserver(function(){draw(0)}).observe(stage.parentNode);
   select(1); draw(0);
 })();
 
