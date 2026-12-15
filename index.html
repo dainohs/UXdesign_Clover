@@ -340,11 +340,11 @@ img{display:block;max-width:100%}
 .s-biz .band .ia{top:calc(74*var(--u))}
 
 /* 09 · Home device (Figma frame 33) */
-/* Home / Station device frames use the same two-card box as the scenes that follow them (connect / guide): 1920×1080, cards 48–1117 and 1145.8–1873.8, top 46, height 1003 */
-.s-home{height:calc(1080*var(--u));background:#010101}
-.s-home .card{top:calc(46*var(--u));height:calc(1003*var(--u));border-radius:calc(29.4*var(--u));overflow:hidden}
-.s-home .left{left:calc(48*var(--u));width:calc(1069*var(--u));background:#f2f2f2}
-.s-home .right{left:calc(1145.8*var(--u));width:calc(728*var(--u));background:#9ee8cf;color:#3e3e3e}
+/* Home / Station device: card shapes as in Figma; frame height trimmed (1216→1198.5) so the cards' top and bottom line up with the next scene's cards on screen */
+.s-home{height:calc(1198.5*var(--u));background:#010101}
+.s-home .card{top:calc(51*var(--u));height:calc(1113*var(--u));border-radius:calc(28*var(--u));overflow:hidden}
+.s-home .left{left:calc(89*var(--u));width:calc(875*var(--u));background:#f2f2f2}
+.s-home .right{left:calc(988*var(--u));width:calc(855*var(--u));background:#9ee8cf;color:#3e3e3e}
 /* 12 · Station device (Figma frame 49): same format as frame 33 */
 .s-station .right{background:#d8c8e8}
 .s-station .left{background:#3b0b2a}
@@ -353,9 +353,9 @@ img{display:block;max-width:100%}
   transition:opacity 1.6s cubic-bezier(.22,.61,.36,1),filter 1.8s cubic-bezier(.22,.61,.36,1),transform 1.8s cubic-bezier(.22,.61,.36,1)}
 .s-station.js:not(.seen) .shot{opacity:0;filter:blur(calc(14*var(--u)));transform:translateY(calc(30*var(--u))) scale(1.02)}
 .hand{position:absolute;max-width:none;object-fit:cover;filter:blur(0);opacity:0;animation:handloop 11.7s ease-in-out infinite}
-.hand.h1{left:calc(-24.4*var(--u));top:calc(-276.6*var(--u));width:calc(1093.9*var(--u));height:calc(1458.6*var(--u))}
-.hand.h2{left:calc(-46.9*var(--u));top:calc(-306.4*var(--u));width:calc(1138.6*var(--u));height:calc(1518.2*var(--u));animation-delay:-7.8s}
-.hand.h3{left:calc(-63.5*var(--u));top:calc(-244.7*var(--u));width:calc(1196.1*var(--u));height:calc(1492.3*var(--u));animation-delay:-3.9s}
+.hand.h1{left:calc(-20*var(--u));top:calc(-80.4*var(--u));width:calc(895.4*var(--u));height:calc(1193.9*var(--u))}
+.hand.h2{left:calc(-38.4*var(--u));top:calc(-104.8*var(--u));width:calc(932*var(--u));height:calc(1242.7*var(--u));animation-delay:-7.8s}
+.hand.h3{left:calc(-52*var(--u));top:calc(-54.3*var(--u));width:calc(979*var(--u));height:calc(1221.5*var(--u));animation-delay:-3.9s}
 @keyframes handloop{
   0%{opacity:0;filter:blur(10px);transform:translateY(calc(18*var(--u))) scale(1.02)}
   11%{opacity:1;filter:blur(0);transform:none}
@@ -363,12 +363,12 @@ img{display:block;max-width:100%}
   44.4%{opacity:0;filter:blur(10px);transform:translateY(calc(-10*var(--u))) scale(.99)}
   100%{opacity:0;filter:blur(10px)}
 }
-.s-home .icon{position:absolute;left:calc(328.3*var(--u));top:calc(31*var(--u));width:calc(71.4*var(--u));height:calc(71.4*var(--u))}
-.s-home .copy{position:absolute;left:0;right:0;top:calc(462*var(--u));text-align:center}
+.s-home .icon{position:absolute;left:calc(387*var(--u));top:calc(34.5*var(--u));width:calc(71.4*var(--u));height:calc(71.4*var(--u))}
+.s-home .copy{position:absolute;left:0;right:0;top:calc(513*var(--u));text-align:center}
 .s-home h2{margin:0;font-family:var(--display);font-weight:400;font-stretch:78%;font-size:calc(40*var(--u));line-height:1.1;letter-spacing:-.03em;color:#3e3e3e}
 .s-home h2 span{display:block}
 .s-home .copy p{margin:calc(41*var(--u)) 0 0;font-size:calc(18*var(--u));line-height:1.35;letter-spacing:-.03em;font-weight:200;color:#3e3e3e}
-.s-home .meta{position:absolute;left:calc(63.6*var(--u));right:calc(62.4*var(--u));top:calc(956.3*var(--u));display:flex;justify-content:space-between;font-size:calc(15*var(--u));font-weight:300;color:rgba(62,62,62,.7)}
+.s-home .meta{position:absolute;left:calc(63.6*var(--u));right:calc(62.4*var(--u));top:calc(1066.3*var(--u));display:flex;justify-content:space-between;font-size:calc(15*var(--u));font-weight:300;color:rgba(62,62,62,.7)}
 /* resting blur grows toward the bottom of the card (--rb per element) */
 .s-home .rv{filter:blur(var(--rb,0px))}
 /* blur-and-rise entrance (only once script marks the section) */
@@ -1038,7 +1038,7 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
 .s-sx .dots i{display:block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
 .s-sx .dots i.on{background:#FC0493}
 </style>
-<meta name="clover-build" content="20261215161517">
+<meta name="clover-build" content="20261215162120">
 <script>
 /* GitHub Pages keeps a copy for 10 min: on load, ask the server for the newest page and reload once if this one is older */
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch) return;
@@ -2680,6 +2680,7 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
         var s=t.querySelector('section'); if(!s||s.matches(SKIP)) return;
         [].forEach.call(s.querySelectorAll('[data-bleed]'),function(c){c.style.removeProperty('left');c.style.removeProperty('right');c.style.removeProperty('width');c.removeAttribute('data-bleed')});
         s.style.removeProperty('overflow'); s.classList.remove('narrow'); var _sy=s.querySelector('.devsym'); if(_sy) _sy.style.removeProperty('left');
+        [].forEach.call(s.querySelectorAll('[data-shift]'),function(c){c.style.removeProperty('transform');c.style.removeProperty('overflow');c.removeAttribute('data-shift')});
         t.style.cssText=''; s.style.removeProperty('width'); s.style.removeProperty('height'); s.style.removeProperty('margin'); s.style.removeProperty('container-type'); s.style.removeProperty('flex');
         var W=t.clientWidth, u=W/1920, h=s.offsetHeight, Hu=h/u, cs=getComputedStyle(s);
         var bg=cs.backgroundImage!=='none'?cs.background:cs.backgroundColor;
@@ -2692,6 +2693,15 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
             t.style.justifyContent='flex-start'; s.style.overflow='visible';
             var sym=s.querySelector('.devsym'), us=w/1920;      /* symbol keeps its Figma gap (68) to the right screen edge */
             if(sym) sym.style.left=(W-(68+212)*us)+'px';
+          }
+          /* head select: the hand photo runs to the right screen edge instead of stopping short; title, text, cards and arrows move a little left to balance */
+          if(s.matches('.s-head')){
+            var g=(W-w)/2, pn=s.querySelector('.panel'), stg=s.querySelector('.stage');
+            s.style.overflow='visible'; if(pn){pn.setAttribute('data-shift','');pn.style.overflow='visible';}
+            if(stg){stg.setAttribute('data-shift','');stg.style.transformOrigin='100% 0';
+              var uS=w/1920, dx=g+46.2*uS, sc=1;   /* photo keeps its size; it only moves so its right edge sits on the screen edge (panel sits 46.2u inside the frame) */
+              stg.style.transform='translateX('+dx.toFixed(1)+'px)';}
+            [].forEach.call(s.querySelectorAll('.panel > h2, .panel > .sub, .panel > .dial, .panel > .snav'),function(c){c.setAttribute('data-shift','');c.style.transform='translateX('+(-g*0.5).toFixed(1)+'px)';});
           } s.style.setProperty('container-type','inline-size');
           /* full-width bands inside the frame (e.g. the sky gradient) keep running to the screen edges */
           var gap=(W-w)/2, bled=0;
