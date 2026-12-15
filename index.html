@@ -322,10 +322,11 @@ img{display:block;max-width:100%}
 .s-uvid{position:relative;overflow:hidden;background:#fff}
 .s-uvid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* Brand imagery (Figma Frame 76/75/77/78): plain full frames before the style guide */
-.s-bimg{height:calc(1080*var(--u));background:#010101;position:relative;overflow:hidden}
+/* brand photos: each fills the whole screen edge to edge (no side bands); the photo is cropped to fit rather than shrunk */
+.s-bimg{height:calc(100vh - 58px);background:#010101;position:relative;overflow:hidden}
 .s-bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* landscape mockups (Frame 76, 78) scaled down to the side margins of the portrait frames (86u each side), centred vertically */
-.s-bimg.ls img{inset:auto;left:calc(86*var(--u));width:calc(1748*var(--u));height:auto}
+.s-bimg.ls img{inset:0;width:100%;height:100%}
 /* butt against the neighbouring brand frames so the four images run on without a gap */
 .s-bimg.ls.lb img{bottom:0}
 .s-bimg.ls.lt img{top:0}
@@ -468,7 +469,7 @@ img{display:block;max-width:100%}
 html{scroll-behavior:smooth;scroll-padding-top:58px}
 body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:var(--kr);font-size:16px;line-height:1.2;word-break:keep-all}
 .wrap{padding:0 20px}
-.frames{display:grid;padding-top:58px}
+.frames{display:grid;padding-top:58px;margin:0 -20px}   /* pages run to the very edges of the window (no white side gutters) */
 .tile{container-type:inline-size;position:relative;overflow:clip;background:#fff}
 .tile *{--u:calc(100cqw / 1920)}
 .tile .sec{width:100%}
@@ -726,6 +727,9 @@ body.free-zone .pblur{opacity:0;visibility:hidden}
 
 /* Frame 29 · background clip video (fits the screen like the other full-screen frames) */
 .tile .s-clip{background:#000}
+/* background clip: the video fills the whole screen width (cropped top/bottom if needed) instead of a centred 16:9 box with black side bands */
+.tile .s-clip.fitv{padding-top:0}
+.tile .s-clip.fitv .stage{width:100%;height:100%}
 .s-clip .clipvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;background:#000}
 .s-clip .vctl{position:absolute;left:calc(24*var(--u));right:calc(24*var(--u));bottom:calc(24*var(--u));display:flex;align-items:center;gap:12px;
   padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
@@ -1030,7 +1034,7 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
 .s-sx .dots i{display:block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
 .s-sx .dots i.on{background:#FC0493}
 </style>
-<meta name="clover-build" content="20261215153737">
+<meta name="clover-build" content="20261215160544">
 <script>
 /* GitHub Pages keeps a copy for 10 min: on load, ask the server for the newest page and reload once if this one is older */
 (function(){if(!/github\.io$/.test(location.hostname)||!window.fetch) return;
@@ -2664,7 +2668,7 @@ body.op-hold .rv-on .rv-t{transform:translateY(105%);opacity:0;transition:none}
      – frames taller than the screen are scaled down to fit (content keeps its proportions, background fills the width)
      – short intro frames (Device 01 / 02 / App) are centred on a full screen of their own colour */
   (function(){
-    var SKIP='.s-f64,.s-stat,.s-sx,.s-app,.s-how,.fitv,.s-info[aria-label="Overview"]';
+    var SKIP='.s-f64,.s-stat,.s-sx,.s-app,.s-how,.fitv,.s-bimg,.s-info[aria-label="Overview"]';
     function visH(){var vv=window.visualViewport;return Math.min(innerHeight,document.documentElement.clientHeight||innerHeight,vv?vv.height:innerHeight);}
     function fitAll(){
       var avail=visH()-58;
